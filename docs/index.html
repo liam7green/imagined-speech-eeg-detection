@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The loudest signal in imagined-speech EEG is the clock</title>
+<meta name="description" content="An audit of four public imagined-speech EEG datasets. In Chisco, a model that sees no EEG and knows only each trial's position in the session scores higher on the authors' split than the published decoder.">
+<meta name="author" content="Liam Green">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The loudest signal in imagined-speech EEG is the clock">
+<meta property="og:description" content="An audit of four public imagined-speech EEG datasets, an evaluation protocol, and what a null result can show.">
+<meta property="og:url" content="https://liam7green.github.io/imagined-speech-eeg-detection/">
+<meta property="og:image" content="https://liam7green.github.io/imagined-speech-eeg-detection/assets/social_card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="preconnect" href="https://p.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/ebm6qqs.css">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <script type="module" crossorigin src="./assets/index-B_mZuIrC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C8YudEAV.css">
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs><path id="lg-mark-path" fill="currentColor" fill-rule="evenodd" d="M 397 798.36 C 367.41 796.03 342.67 785.71 325.52 768.56 C 315.17 758.2 308.15 746.1 303.34 730.29 C 299.69 718.31 299.47 696.94 302.86 684.5 C 305.79 673.78 312.58 660.08 319.83 650.31 C 355.3 602.47 426.54 572.75 559 550.52 C 567.52 549.09 588.15 545.6 604.84 542.76 L 635.18 537.59 638.09 531.83 C 639.69 528.65 641 525.88 641 525.67 C 641 525.45 635.71 526.58 629.25 528.16 C 572.41 542.13 524.24 539.06 500.06 519.95 C 493.04 514.4 488.58 505.11 488.62 496.11 C 488.74 472.41 515.79 458 534.74 471.54 C 548.39 481.3 557.56 483.52 580.96 482.73 C 598.81 482.13 612.65 479.91 638.5 473.52 C 669.34 465.89 666.54 467.29 671.16 457.18 C 673.35 452.41 678.33 441.52 682.24 433 C 692.6 410.43 721.02 354.42 732.98 333 C 772.58 262.13 804.26 217.52 840.94 181 C 870.07 151.99 892.66 137.52 920.9 129.75 C 927.09 128.05 931.46 127.65 944.5 127.62 C 959.49 127.58 961.01 127.75 968.49 130.36 C 1005.03 143.1 1017.92 175.96 1002.79 217.77 C 994.77 239.92 977.98 267.69 950.87 303.66 C 868.79 412.5 798.43 473.17 722.56 500.52 C 713.63 503.74 713.63 503.74 709.82 512.54 C 707.72 517.38 706.16 521.5 706.36 521.69 C 706.73 522.07 734.92 515.34 789 501.98 C 848.22 487.35 930.55 468 933.56 468 C 934.35 468 936.83 465.41 939.06 462.25 C 949.81 447 965.71 424.9 969.7 419.64 C 972.14 416.42 974.34 413.27 974.58 412.64 C 974.82 412.01 972.88 410.38 970.26 409 C 963.46 405.43 951.98 393.69 947.64 385.87 C 941.84 375.41 939.63 364.94 940.3 351.03 C 940.94 337.52 943.23 328.67 949.56 315.19 C 956.44 300.54 965.93 286.95 977.82 274.76 C 995.55 256.57 1012.37 247.08 1031.07 244.72 C 1065.14 240.42 1093.12 267.13 1090.61 301.55 C 1089.53 316.24 1085.35 329.23 1074.87 350.4 C 1071.63 356.95 1069.15 362.48 1069.36 362.7 C 1069.88 363.21 1088.23 355.88 1099.36 350.72 C 1108.22 346.61 1108.22 346.61 1107.55 342.05 C 1101.68 301.99 1105.83 268.11 1121.14 231.27 C 1131.7 205.86 1148.94 182.02 1167.43 167.29 C 1176.88 159.76 1194.4 150.8 1204.5 148.34 C 1214.05 146.01 1232.32 146.01 1241 148.34 C 1264.57 154.66 1281.67 172.52 1286.62 196 C 1290.57 214.77 1284.72 240.66 1270.9 265.51 C 1250.61 302.01 1220.51 335.78 1183.92 363.11 C 1177.98 367.54 1173.3 371.69 1173.5 372.33 C 1173.71 372.97 1175.23 377.77 1176.87 383 C 1192.58 432.85 1226.67 500.6 1258.3 544.85 C 1300.52 603.9 1338.2 634.43 1396.04 656.45 C 1412.86 662.85 1419.56 666.68 1427 674.15 C 1445.18 692.4 1445.23 720.65 1427.12 738.87 C 1417.22 748.83 1406.38 753 1390.39 753 C 1377 753 1363.93 750.45 1311.5 737.6 C 1177.09 704.67 1101.97 692.75 982 685.32 C 946.08 683.1 817.85 682.74 785 684.77 C 720.27 688.77 664.12 694.71 616.07 702.64 L 594.65 706.17 584.07 716.01 C 537.29 759.56 485.07 787.54 435 795.88 C 423.33 797.82 405.19 799.01 397 798.36 Z M 432.54 733.94 C 461.45 727.68 499.01 708.63 528 685.52 C 544.5 672.38 570.52 645.28 584.68 626.5 C 591.7 617.19 603 600.17 603 598.92 C 603 598.44 601.76 598.26 600.25 598.52 C 499.91 615.72 453.69 627.64 414.83 646.32 C 377.79 664.13 356.48 688.68 360.9 708.46 C 364.05 722.51 376.92 732.39 396.83 736.05 C 403.94 737.35 421.6 736.31 432.54 733.94 Z M 1277.76 657.82 C 1257.52 640.21 1231.7 612.48 1216.15 591.66 C 1193.73 561.62 1160.11 503.55 1149.05 475.75 C 1147.8 472.59 1146.18 470 1145.45 470 C 1144.73 470 1140.39 471.38 1135.82 473.08 C 1108.05 483.35 1072.84 493.04 1021.5 504.52 C 1008.3 507.48 991.2 511.31 983.5 513.03 C 975.8 514.76 969 516.69 968.39 517.33 C 967.78 517.98 963.51 524.12 958.91 531 C 938.95 560.8 917.97 588.94 896.67 614.44 C 893.03 618.81 890.17 622.5 890.32 622.66 C 890.48 622.81 910.93 623.4 935.77 623.97 C 1011.54 625.71 1062.88 629.35 1128.5 637.62 C 1179.29 644.03 1242.71 655.13 1276 663.46 C 1286.55 666.09 1286.7 665.6 1277.76 657.82 Z M 669.5 637.06 C 706.01 631.97 740.68 628.49 779.93 625.99 C 797.95 624.84 797.09 625.12 810 616.14 C 826.77 604.48 851.5 580.33 872.09 555.52 C 887.14 537.39 889.89 533.59 887.43 534.33 C 881.19 536.22 726.38 572.76 696 579.52 C 687.48 581.42 679.51 583.21 678.3 583.49 C 676.73 583.87 674.49 587.06 670.43 594.76 C 665.57 603.94 654.09 623.97 646.04 637.3 C 643.74 641.1 643.74 641.1 646.12 640.55 C 647.43 640.25 657.95 638.68 669.5 637.06 Z M 1031 445.44 C 1049.59 440.84 1071.4 434.86 1086 430.36 C 1096.39 427.15 1124.99 417.15 1125.85 416.42 C 1126.14 416.18 1121.15 400.05 1120.55 399.27 C 1120.45 399.14 1116.76 400.55 1112.35 402.41 C 1091.05 411.39 1061.34 419.06 1038.23 421.53 C 1031.96 422.2 1031.96 422.2 1022.48 435.55 C 1017.27 442.9 1013 449.11 1013 449.36 C 1013 449.9 1012.68 449.97 1031 445.44 Z M 769 417.66 C 806.88 389.46 846.62 350.21 885.57 302.5 C 937.2 239.26 961.67 196.83 953.62 184.54 C 949.99 179.01 938.9 178.33 927.26 182.93 C 885.13 199.55 826.2 273.99 770.85 380.5 C 759.07 403.19 745 431.94 745 433.34 C 745 434.31 758.28 425.63 769 417.66 Z M 1013.22 359.75 C 1034.87 327.07 1045.06 302.14 1039.35 295.83 C 1031.4 287.05 1006.17 309.3 994.93 335 C 990.74 344.57 990.14 356.02 993.58 360.63 C 995.81 363.62 1003.21 368 1006.04 368 C 1007.08 368 1009.9 364.77 1013.22 359.75 Z M 1176.73 294.75 C 1207.82 263.33 1226.9 235.24 1231.23 214.5 C 1233.39 204.13 1226.78 197.36 1217 199.92 C 1208.48 202.15 1203.56 205.26 1195.5 213.51 C 1178.45 230.97 1165.9 258.65 1162.05 287.32 C 1160.8 296.62 1160.67 309 1161.81 309 C 1162.26 309 1168.97 302.59 1176.73 294.75 Z M 1412.08 627.41 C 1398.86 623.86 1387.45 612.87 1382.96 599.37 C 1381.12 593.85 1380.83 591.22 1381.24 584.1 C 1382.43 563.44 1396.9 547.56 1417.72 544.05 C 1446.35 539.22 1472.25 564.8 1467.09 592.82 C 1462.35 618.54 1437.41 634.22 1412.08 627.41 Z"/></defs></svg>
+<a class="skip" href="#data">Skip to content</a>
+
+<header class="bar">
+  <a class="bar-name" href="#top"><svg class="lg-mark" viewBox="264 91 1240 744" aria-hidden="true" focusable="false"><use href="#lg-mark-path"/></svg><span>Liam Green</span></a>
+  <a class="bar-title" href="#top" id="bar-title">Imagined-speech EEG audit</a>
+  <nav aria-label="Links">
+    <a href="https://github.com/liam7green/imagined-speech-eeg-floors/blob/main/paper/the_loudest_signal_in_imagined_speech_eeg_is_the_clock.pdf">Paper<span class="arrow" aria-hidden="true"></span></a>
+    <a href="https://github.com/liam7green/imagined-speech-eeg-floors">Code<span class="arrow" aria-hidden="true"></span></a>
+    <a class="hide-md" href="https://doi.org/10.5281/zenodo.25771070">Data<span class="arrow" aria-hidden="true"></span></a>
+  </nav>
+  <a class="bar-mobile" href="https://github.com/liam7green/imagined-speech-eeg-floors/blob/main/paper/the_loudest_signal_in_imagined_speech_eeg_is_the_clock.pdf" aria-label="Paper (PDF)">Paper<span class="arrow" aria-hidden="true"></span></a>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">December 2026</p>
+    <h1>The loudest signal in imagined&#8209;speech EEG is the clock</h1>
+    <p class="hero-lede">We audited four public imagined-speech EEG datasets. In Chisco, the largest by trials per participant, a model given only each trial's position in the session, and no EEG, beats the published decoder on the authors' split.</p>
+    <p class="byline"><strong>Liam Green</strong> · University of California, Berkeley</p>
+    <div class="pills">
+      <a class="pill" href="https://github.com/liam7green/imagined-speech-eeg-floors/blob/main/paper/the_loudest_signal_in_imagined_speech_eeg_is_the_clock.pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z M14 2.5V7h5" /></svg>Paper</a>
+      <a class="pill" href="https://github.com/liam7green/imagined-speech-eeg-floors">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" /></svg>Code</a>
+      <a class="pill" href="https://doi.org/10.5281/zenodo.25771070">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg>Data</a>
+      <a class="pill pill-primary" href="#data">Walkthrough
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <p class="hero-caption" id="hero-caption" aria-hidden="true"></p>
+  </div>
+  <a class="scroll-cue" href="#data" aria-label="Scroll to the walkthrough"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a>
+</section>
+
+<!-- 01 DATA -->
+<section class="chapter" id="data">
+  <div class="col reveal">
+    <p class="label"><b>01</b>Background</p>
+    <h2>Four public datasets, one question</h2>
+  </div>
+  <div class="scrolly" id="bg-scrolly">
+    <div class="sc-stage" aria-hidden="true">
+      <div class="sc-viz"><div class="sc-art"><canvas id="bg-canvas"></canvas><svg id="bg-viz"></svg></div></div>
+    </div>
+    <div class="sc-steps">
+      <div class="sc-step"><div class="sc-card">
+        <p>Speech neuroprostheses with implanted electrodes now decode <em>attempted</em> speech at 32–62 words per minute. Whether <em>imagined</em> speech can be decoded from scalp EEG, without surgery, is an older, harder question. Several open datasets were recorded to answer it, and many studies report above-chance classifiers on them.</p>
+      </div></div>
+      <div class="sc-step"><div class="sc-card">
+        <p>A classifier can beat chance for reasons unrelated to speech. If sentences come in a fixed order, test trials sit next to training trials, or the marker that defines the imagery window is misplaced, a trial's timing carries information about its label. A decoder that picks up slow drifts, or the visual response to the next screen, can then look as if it decodes speech.</p>
+      </div></div>
+      <div class="sc-step"><div class="sc-card">
+        <p>We examined four datasets that differ in equipment, language and task. A fifth, UGR-MINDVOICE (15 participants, 62 channels), supplied further null tests and real noise for simulations.</p>
+      </div></div>
+    </div>
+  </div>
+  <div class="merge no-gl" id="datasets-merge">
+    <div class="merge-stage">
+      <canvas id="row-canvas" aria-hidden="true"></canvas>
+      <div id="row-captions">
+        <div class="rc"><b style="color:#c084fc">Chisco</b><span>122 EEG channels · 3 participants</span><span>Chinese sentences, read then imagined</span></div>
+        <div class="rc"><b style="color:#fb7185">KaraOne</b><span>64 EEG channels · 14 participants</span><span>Phonemic prompts and words</span></div>
+        <div class="rc"><b style="color:#a3e635">FEIS</b><span>14-channel headset · 21 participants</span><span>English phonemes</span></div>
+        <div class="rc"><b style="color:#67e8f9">Thinking Out Loud</b><span>128 EEG channels · 10 participants</span><span>Spanish direction words</span></div>
+      </div>
+      <div class="merge-after" id="merge-after">
+        <p>We applied one evaluation protocol to all four. Each has a timing, trial-order or channel feature that can create or hide an apparent effect. With those controlled, none showed reliable imagined-speech decoding with the methods we tested.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 TRIGGER -->
+<section class="chapter" id="trigger">
+  <div class="col reveal">
+    <p class="label"><b>02</b>Event timing</p>
+    <h2>The trigger marks sentence offset, not onset</h2>
+    <p>In <strong>Chisco</strong>, three participants each read up to 6,681 Chinese sentences, then imagined saying them. Each sentence belongs to one of 39 semantic categories. The authors report 39-way accuracy of <strong>13.6–14.0%</strong> (chance 2.6%; shuffled-label baseline 5.5–5.9%). Their raw recordings, stimulus program and code are public (CC0), which made this audit possible.</p>
+    <p>Every analysis window is cut relative to one marker: the trigger.</p>
+  </div>
+  <div class="wide reveal">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="panel-title">The window analysed as imagery shows the next sentence</p>
+          <p class="panel-sub">One trial, in seconds from the trigger. Drag along the timeline to scrub.</p>
+        </div>
+      </div>
+      <div class="trial-grid">
+        <div class="trial-side">
+          <div class="trial-screen" id="tr-screen" aria-hidden="true"><span id="tr-content"></span><i id="tr-t"></i></div>
+          <dl class="trial-status" aria-hidden="true">
+            <div><dt>On screen</dt><dd id="tr-on">Sentence</dd></div>
+            <div><dt>Published analysis calls it</dt><dd id="tr-as">Not analysed</dd></div>
+          </dl>
+        </div>
+        <svg id="trial" class="viz" role="img" aria-labelledby="tr-desc"><desc id="tr-desc">Timeline of one Chisco trial relative to the recorded trigger. The published analysis takes the trigger as sentence onset: reading from 0 to 5 seconds, imagery from 5 to 8.3 seconds. The released stimulus program sends it at sentence offset: the sentence is on screen from minus 5 to 0 seconds, the screen is blank for recall until 3.3 seconds, a fixation cross follows, and the next sentence appears at 5.08 seconds, inside the window analysed as imagery. Measured EEG responses for all three participants peak after 3.3 and 5.08 seconds and show nothing at 8.3 seconds.</desc></svg>
+      </div>
+    </div>
+  </div>
+  <div class="col reveal">
+    <p>The published windows assume the trigger marks sentence onset: reading 0–5 s, imagery 5–8.3 s. The released program sends it at sentence <em>offset</em>. So the "imagery" window holds about <strong>3.2 s of the next sentence on screen</strong>, and the "reading" window holds the recall period.</p>
+    <p>The EEG confirms the program's timing. Every screen change evokes a visual response; averaged over all trials, the peaks follow the program, and <strong>nothing happens at +8.3 s</strong>. The +3.3 s response appears in <strong>130 of 135</strong> recording blocks (111 of 135 under a stricter three-peak test).</p>
+    <p class="note">We could not establish whether the published network was trained on shifted windows. A possible read/imagine swap was first raised publicly on the dataset's code repository in January 2025.</p>
+  </div>
+</section>
+
+<!-- 03 ORDER -->
+<section class="chapter" id="order">
+  <div class="col reveal">
+    <p class="label"><b>03</b>Trial order</p>
+    <h2>Neighbouring trials share labels across the split</h2>
+    <p>Every participant saw the sentences in the same fixed order, and neighbours often share a category: <strong>0.199</strong> of consecutive pairs do, against <strong>0.060</strong> if each block were shuffled. The authors' test set is every fifth trial of the session, so each test trial's neighbours are in training.</p>
+  </div>
+  <div class="wide reveal">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="panel-title">Neighbouring sentences often share a category</p>
+          <p class="panel-sub" id="strip-sub">One real block: 150 sentences in presentation order. Orange links join same-category neighbours. Hover a square to read it.</p>
+        </div>
+        <div class="seg" id="strip-mode" role="group" aria-label="View">
+          <button type="button" data-mode="order" aria-pressed="true">Recorded order</button>
+          <button type="button" data-mode="shuffle" aria-pressed="false">Shuffled</button>
+          <button type="button" data-mode="split" aria-pressed="false">Authors' split</button>
+        </div>
+      </div>
+      <div class="strip" id="strip" role="img" aria-label="150 squares, one per sentence. In the recorded order, 30 of 149 neighbouring pairs share a category; after shuffling within the block, far fewer do."></div>
+      <div class="strip-foot">
+        <div class="readout"><span class="readout-num" id="strip-num">30</span><span class="readout-txt" id="strip-txt">of 149 neighbouring pairs share a category</span></div>
+        <div class="legend">
+          <span><i class="sw sw-cell"></i>Sentence</span>
+          <span><i class="sw sw-run"></i>Same category as neighbour</span>
+          <span class="legend-split"><i class="sw sw-test"></i>Test trial (every fifth)</span>
+        </div>
+      </div>
+      <p class="caption">With shared neighbour labels and every test trial between training trials, a model can score by copying its neighbours. Sentences and Chinese category labels are from the released stimulus lists (CC0). The split view is illustrative: the real test set is every fifth trial of the whole session, so its offset within this block is approximate.</p>
+    </div>
+  </div>
+  <div class="col reveal">
+    <p>So we gave a nearest-neighbour classifier one input: <em>where in the session</em> a trial sits. It never sees EEG.</p>
+  </div>
+  <div class="wide reveal">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="panel-title">Trial position alone beats the published EEG decoder</p>
+          <p class="panel-sub">39-way category accuracy on the authors' split. Dots: the three participants.</p>
+        </div>
+        <button class="ghost" type="button" data-table="chisco-table" aria-expanded="false">Show as table</button>
+      </div>
+      <svg class="viz" id="chart-chisco" role="img" aria-label="Bar chart. Trial position alone, with no EEG, scores 19.1 to 19.5 percent, about 1.4 times the published EEG decoder's 13.6 to 14.0 percent. Our EEG decoder scores 6.9 to 8.1 percent, at its own shuffled-label null. Chance is 2.56 percent."></svg>
+      <table class="data" id="chisco-table" hidden>
+        <thead><tr><th></th><th>Published EEG decoder</th><th>Trial position only</th><th>Our EEG decoder (its circular-shift null)</th></tr></thead>
+        <tbody>
+          <tr><td>Participant 1</td><td>13.9%</td><td>19.1%</td><td>7.5% (7.6%)</td></tr>
+          <tr><td>Participant 2</td><td>13.6%</td><td>19.5%</td><td>8.1% (7.3%)</td></tr>
+          <tr><td>Participant 3</td><td>14.0%</td><td>19.2%</td><td>6.9% (6.6%)</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">Shifting the labels along the session keeps same-category runs intact and still gives the position-only model 18.7–19.0%: it scores by copying neighbours, not by recognising categories. Our linear EEG decoders scored at their own circular-shift nulls on this split. Model, preprocessing and window differ from the original, so this gap alone does not isolate a cause.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 COLLAPSE -->
+<section class="chapter" id="collapse">
+  <div class="col reveal">
+    <p class="label"><b>04</b>Cross-day evaluation</p>
+    <h2>Across days, accuracy is near chance</h2>
+    <p>To remove the neighbour effect, we trained on some recording days and tested on another, so no test trial had a neighbour in training. The decision rule was fixed before the analysis.</p>
+  </div>
+  <div class="wide reveal">
+    <div class="panel">
+      <div class="split-diagram" id="split-diagram" aria-hidden="true"></div>
+      <div class="panel-head" style="margin-top:1.4rem">
+        <div>
+          <p class="panel-title">On a held-out day, EEG accuracy falls to near chance</p>
+          <p class="panel-sub">39-way category accuracy, imagery window. Same scale as above.</p>
+        </div>
+      </div>
+      <svg class="viz" id="chart-lodo" role="img" aria-label="Bar chart. Tested on a held-out day, our EEG decoder scored 2.64, 3.00 and 3.74 percent for the three participants, against chance of 2.56 percent and the published 13.6 to 14.0 percent on the authors' split."></svg>
+      <p class="caption">Sentence length stayed decodable from the same EEG, mostly while the sentence was on screen, so the pipeline works. But category was not decodable across days even while the sentence was visible, so this null says little about imagery itself.</p>
+    </div>
+  </div>
+  <div class="col reveal">
+    <p class="verdict"><strong>0 of 3 participants passed the prespecified rule.</strong> In none did EEG beat a sentence-length, timing or eye-movement baseline on the same test trials. One participant shows a small residual we could not resolve either way.</p>
+    <p class="note"><b>Scope.</b> The published accuracy is <em>vulnerable</em> to a timing confound. We did not re-run the authors' network, so we cannot say how much of the published 14% it explains; that needs the original network, checkpoints chosen on validation data only, and an untouched, temporally separated test set. The published figure is also the best test accuracy over training, which inflates scores under noise; we did not measure by how much.</p>
+  </div>
+</section>
+
+<!-- 05 DATASETS -->
+<section class="chapter" id="datasets">
+  <div class="col reveal">
+    <p class="label"><b>05</b>Other datasets</p>
+    <h2>Three more datasets, more design hazards</h2>
+    <p>None of these findings explains a specific published result, but each can create or hide an effect, and none is visible without a targeted check.</p>
+  </div>
+  <div class="wide reveal" id="ds-wide">
+    <div class="tabs" role="tablist" aria-label="Datasets">
+      <button class="tab" role="tab" id="tab-kara" aria-controls="panel-kara" aria-selected="true">KaraOne</button>
+      <button class="tab" role="tab" id="tab-feis" aria-controls="panel-feis" aria-selected="false" tabindex="-1">FEIS</button>
+      <button class="tab" role="tab" id="tab-tol" aria-controls="panel-tol" aria-selected="false" tabindex="-1">Thinking Out Loud</button>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" tabindex="0" id="panel-kara" aria-labelledby="tab-kara">
+      <h3 class="tp-h">KaraOne</h3>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-title">Under random splits, timing alone carries at least as much information as EEG</p>
+            <p class="panel-sub">Information about the prompt, in bits per trial (0 = guessing; see section 06), with 95% confidence intervals.</p>
+          </div>
+          <button class="ghost" type="button" data-table="kara-table" aria-expanded="false">Show as table</button>
+        </div>
+        <svg class="viz" id="chart-kara" role="img" aria-label="Bar chart. Timing alone 0.298 bits per trial; EEG under random splits 0.178; screen-colour channel 0.129; EEG within blocks at most 0.001."></svg>
+        <table class="data" id="kara-table" hidden>
+          <thead><tr><th>Source</th><th>Bits/trial</th><th>95% CI</th></tr></thead>
+          <tbody>
+            <tr><td>Timing alone (random split)</td><td>0.298</td><td>0.256–0.342</td></tr>
+            <tr><td>EEG (random split)</td><td>0.178</td><td>0.106–0.259</td></tr>
+            <tr><td>Screen-colour channel (random split)</td><td>0.129</td><td>0.070–0.199</td></tr>
+            <tr><td>EEG within blocks</td><td>≤ 0.001</td><td>upper limit</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="two">
+        <p><strong>Timing alone decodes the prompt</strong> under random cross-validation, at least as well as EEG. The channel labelled "EMG" carries the screen's colour sensors, as the dataset page documents, so it also leaks the stimulus; Adeika and Osuagwu showed it drives imagery-versus-rest decoding. Within recording blocks, where timing cannot help, EEG information is essentially zero.</p>
+        <p>So the random-split EEG score is no larger than what timing or the sensor channel alone provide; these comparisons do not apportion it between them. The original study used leave-one-subject-out evaluation, which is not affected the same way. Separately, failing mastoid channels inside the average reference added 81–130 µV of noise to every channel in five participants.</p>
+      </div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" tabindex="0" id="panel-feis" aria-labelledby="tab-feis" hidden>
+      <h3 class="tp-h">FEIS</h3>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-title">A predictor that ignores the EEG scored almost as well as the decoder</p>
+            <p class="panel-sub">Imagined phonemes, contiguous five-fold evaluation. Against the training-fold prior both look informative; against a fair reference the decoder is indistinguishable from zero.</p>
+          </div>
+        </div>
+        <svg class="viz" id="feis-ref" role="img" aria-label="Bar chart of imagined-phoneme information in bits per trial. Decoder scored against the training-fold prior: 0.035. A flat predictor that ignores the EEG, same reference: 0.033. The same decoder against a fair reference: plus 0.002, 95% confidence interval minus 0.007 to 0.016."></svg>
+      </div>
+      <div class="two">
+        <p><strong>One order for everyone.</strong> All 21 participants received the same phoneme order, identical at 160 of 160 positions. Every 16 consecutive trials are a permutation of the 16 phonemes, so phoneme identity is tied to session position <em>for every participant at once</em>; pooling participants does not average it away. The order is undocumented and does not match the distributed stimulus timeline, so we cannot tell whether file order is acquisition order.</p>
+        <p><strong>The reference rewarded a flat predictor.</strong> After artefact rejection, 75–157 of 160 trials remained, so contiguous folds had unequal class counts and the training-fold prior no longer matched the test labels. A predictor that ignores the EEG then scores above zero in every window, rest included (+0.014 to +0.050 bits/trial). A dataset user independently reported chance-level results once validation separated trials in time.</p>
+      </div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" tabindex="0" id="panel-tol" aria-labelledby="tab-tol" hidden>
+      <h3 class="tp-h">Thinking Out Loud</h3>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-title">The cue's disappearance evokes a response inside the imagery window</p>
+            <p class="panel-sub">One trial, in seconds from cue onset. Event and peak times measured; waveform schematic.</p>
+          </div>
+        </div>
+        <svg class="viz" id="tol-offset" role="img" aria-label="Timeline of a Thinking Out Loud trial. An arrow cue is shown from 0 to 0.55 seconds; the action interval, analysed as imagery, runs from 0.55 to 3.08 seconds. The cue's disappearance evokes a visual response peaking at 0.63 and 0.72 seconds, inside the action interval."></svg>
+      </div>
+      <div class="two">
+        <p><strong>The cue's offset evokes a response.</strong> In Thinking Out Loud (OpenNeuro ds003626) the cue is an arrow. While it is on screen, a lateralised posterior response separates right from left arrows in all 10 participants. After it disappears, direction information is not significant, but the disappearance itself evokes a response inside the window most analyses call imagery.</p>
+        <p><strong>Eye-channel labels.</strong> Judged by blink polarity, the vertical eye channels behaved opposite to the description in 27 of 30 sessions, and the temple channels looked reversed in 12. We cannot tell placement from a label swap, but either matters for anyone regressing out eye artefacts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 PROTOCOL -->
+<section class="chapter" id="protocol">
+  <div class="col reveal">
+    <p class="label"><b>06</b>Protocol</p>
+    <h2>An evaluation protocol</h2>
+    <p>Accuracy hides two of these problems. We propose scoring decoders in <strong>bits per trial against a stated reference</strong>: on each held-out trial, how much more probability did the model give the right answer than the reference did? Zero means no better than the reference; confident wrong answers cost more than they earn.</p>
+    <p>The score compares across designs with different numbers of classes and exposes two failure modes: a reference can reward a decoder that does nothing (FEIS, above), and a confidence limit can describe one pipeline rather than the data. In the same Thinking Out Loud window, one pipeline recovered 0.0025 bits/trial and another 0.048.</p>
+    <details class="formula">
+      <summary>Show the formula</summary>
+      <div class="formula-eq" aria-label="Information equals the mean over held-out trials of log base 2 of the model's probability for the true label, minus log base 2 of the reference probability.">
+        <span class="f-lhs">bits/trial</span><span class="f-eq">=</span>
+        <span class="f-mean">mean<sub>held-out trials</sub></span>
+        <span class="f-paren">[</span><span class="f-term f-model">log<sub>2</sub> p<sub>model</sub>(true label)</span>
+        <span class="f-minus">−</span>
+        <span class="f-term f-ref">log<sub>2</sub> p<sub>reference</sub>(true label)</span><span class="f-paren">]</span>
+      </div>
+      <p class="panel-sub">Zero means no better than the reference; positive means the model carries information about the label. State the reference: uniform on balanced test sets, or a paired comparison on identical trials.</p>
+    </details>
+  </div>
+  <div class="wide reveal">
+    <h3 class="sub-h">Six controls, and the hazards each one catches</h3>
+  </div>
+  <div class="wide">
+    <ol class="controls">
+      <li class="ctl reveal">
+        <svg class="ctl-ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="13" height="22" rx="3"/><rect x="23" y="9" width="13" height="22" rx="3" class="fill"/><path d="M20 5v30" stroke-dasharray="2 3"/></svg>
+        <h4>Split across sessions or days</h4>
+        <p>No test trial may have a neighbour in training.</p>
+        <ul class="catches">
+          <li>Labels that follow time <span>KaraOne, Thinking Out Loud</span></li>
+          <li>One fixed trial order for everyone <span>FEIS, Chisco</span></li>
+          <li>Same-label runs plus an interleaved split <span>Chisco</span></li>
+        </ul>
+      </li>
+      <li class="ctl reveal">
+        <svg class="ctl-ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 9v22M33 9v22M7 9h4M7 31h4M33 9h-4M33 31h-4"/><path d="M15 14v12M20 14v12M25 14v12"/></svg>
+        <h4>Keep each trial's crops together</h4>
+        <p>Windows cut from one trial stay on the same side of the split.</p>
+        <ul class="catches">
+          <li>Crop leakage, +0.011 and +0.022 bits <span>Thinking Out Loud, FEIS</span></li>
+        </ul>
+      </li>
+      <li class="ctl reveal">
+        <svg class="ctl-ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 30h32M11 24v12"/><rect x="17" y="12" width="17" height="12" rx="2" class="fill"/></svg>
+        <h4>Start windows after the cue</h4>
+        <p>At least 0.5 s after cue offset, unless the cue is what you are studying.</p>
+        <ul class="catches">
+          <li>Trigger at sentence offset <span>Chisco</span></li>
+          <li>Response to the cue disappearing, at 0.63&nbsp;s <span>Thinking Out Loud</span></li>
+        </ul>
+      </li>
+      <li class="ctl reveal">
+        <svg class="ctl-ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7v26M11 33h18M8 13h24"/><path d="M8 13l-4 9h8zM32 13l-4 9h8z"/></svg>
+        <h4>Use a fair reference</h4>
+        <p>Uniform on balanced test sets, or paired comparisons on identical trials.</p>
+        <ul class="catches">
+          <li>A flat predictor scoring +0.014 to +0.050 bits against the training prior <span>FEIS, UGR-MINDVOICE</span></li>
+        </ul>
+      </li>
+      <li class="ctl reveal">
+        <svg class="ctl-ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="10"/><path d="M24.5 24.5L34 34"/></svg>
+        <h4>Probe the nuisances</h4>
+        <p>Timing, length, eye, muscle, stimulus-channel and high-frequency baselines on the same test trials. Probes find hazards; they do not remove them.</p>
+        <ul class="catches">
+          <li>Labels that follow time, or a fixed order <span>all four</span></li>
+          <li>Stimulus channel leaking the prompt, 0.129 bits <span>KaraOne</span></li>
+          <li>High-frequency power ×2.78 in overt speech <span>Thinking Out Loud, FEIS</span></li>
+          <li>Eye movements; eye-channel labels that disagree with the description <span>Thinking Out Loud</span></li>
+          <li>Failing mastoids in the reference, 81–130 µV <span>KaraOne</span></li>
+        </ul>
+      </li>
+      <li class="ctl reveal">
+        <svg class="ctl-ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 12h8l14 16h9M4 28h8l14-16h9"/><path d="M31 8l4 4-4 4M31 24l4 4-4 4"/></svg>
+        <h4>Refit permutation nulls within blocks</h4>
+        <p>Shuffle labels where the confound lives, and retrain each time.</p>
+        <ul class="catches">
+          <li>Same-label runs <span>Chisco</span></li>
+          <li>Training-prior artefact <span>FEIS, UGR-MINDVOICE</span></li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+  <div class="col reveal">
+    <p>A claimed effect should survive cross-session splits, beat the nuisance baselines on identical trials, carry more information in the imagery window than in matched control windows, and replicate in held-out sessions or people.</p>
+    <h3 class="sub-h">A positive control</h3>
+    <p>To check that the protocol can detect a real effect, we ran it on <em>perceived</em> speech: which of two audiobook segments was a person hearing?</p>
+  </div>
+  <div class="wide reveal">
+    <div class="tiles tiles-control">
+      <div class="tile"><div class="tile-num eeg">0.766</div><p>accuracy with all channels (95% CI 0.713–0.811)</p></div>
+      <div class="tile"><div class="tile-num eeg">0.686</div><p>with <strong>eight channels</strong> at consumer-headset positions (0.647–0.720)</p></div>
+      <div class="tile"><div class="tile-num">18<small>/19</small></div><p>participants above chance (0.5) in each analysis</p></div>
+    </div>
+  </div>
+  <div class="col reveal">
+    <p class="note">The checklist collects known controls. We offer it as a reporting standard, not a validated sufficient condition.</p>
+  </div>
+</section>
+
+<!-- 07 NULLS -->
+<section class="chapter" id="nulls">
+  <div class="col reveal">
+    <p class="label"><b>07</b>Nulls</p>
+    <h2>What a null can and cannot show</h2>
+    <p>Every corpus we tested gave nulls, consistent with earlier critiques. But a null means something only relative to the effect a study could have detected.</p>
+    <p><strong>The planned test failed.</strong> We meant to take responses to spoken words recorded from depth electrodes, project them to the scalp with a head model, and inject them into real EEG noise. But word length was not reproducibly decodable even from the intracranial contacts (0.007 bits/trial). Scaling the signal also scaled the intracranial background, and a decoder given the true class templates stayed at or below 0.014 bits/trial even at sixteen times the assumed amplitude.</p>
+    <p>So we asked a narrower question. Take a fixed, perfectly repeatable template at an <em>assumed</em> amplitude (half the estimated amplitude of the spoken-word responses, motivated by one participant's implant recordings) and inject it into real scalp-EEG noise: how many training trials does a decoder need to reach 0.05 bits/trial? That is roughly what a two-class decoder carries when it is right 63% of the time, and says so.</p>
+  </div>
+  <div class="wide reveal">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="panel-title">Under these assumptions, onset jitter and channel count strongly affect the trials needed</p>
+          <p class="panel-sub">Training trials per class to reach 0.05 bits/trial; two classes, assumed amplitude. Onset jitter: how much the start of imagery varies between trials.</p>
+        </div>
+        <div class="seg" id="jitter" role="group" aria-label="Onset jitter">
+          <button type="button" data-j="0" aria-pressed="false">0 ms</button>
+          <button type="button" data-j="25" aria-pressed="true">25 ms</button>
+          <button type="button" data-j="50" aria-pressed="false">50 ms</button>
+          <button type="button" data-j="100" aria-pressed="false">100 ms</button>
+        </div>
+      </div>
+      <svg class="viz" id="chart-sens" role="img" aria-label="Dot and range chart, log scale, of training trials per class needed at the selected onset jitter, for EEG with 8, 64 and 128 channels and wearable MEG with modelled noise."></svg>
+      <div class="legend">
+        <span><i class="glyph glyph-meas"></i>Measured crossing</span>
+        <span><i class="glyph glyph-fit"></i>Extrapolated from a fitted learning curve</span>
+        <span><i class="glyph glyph-range"></i>Resampling range</span>
+        <span><i class="glyph glyph-unreach">→</i>Unreachable in the point estimate</span>
+      </div>
+      <button class="ghost" type="button" data-table="sens-table" aria-expanded="false">Show as table</button>
+      <table class="data" id="sens-table" hidden></table>
+      <p class="caption">With 128 channels, 31, 55 and 94 measured trials per class sufficed at 0, 25 and 50 ms of jitter; with 64 channels, 31, 56 and 88. Eight channels needed an extrapolated 1,218 at 25 ms (resampling range 110 to unreachable). EEG noise is real (Thinking Out Loud, ds003626); wearable-MEG (OPM) noise is modelled. Extrapolations beyond 100 trials per class are fragile; see Table 3 and Supplementary Table S3 of the paper.</p>
+    </div>
+  </div>
+  <div class="col reveal">
+    <p class="note"><b>Limits.</b> These numbers rest on an assumed amplitude and a fixed template. They set <strong>no physical limit</strong> on what scalp EEG can carry, and do not say what any particular published study could have detected. The audit findings and the protocol do not depend on them.</p>
+  </div>
+</section>
+
+<!-- 08 DESIGN -->
+<section class="chapter" id="design">
+  <div class="col reveal">
+    <p class="label"><b>08</b>Next steps</p>
+    <h2>What a decisive test would need</h2>
+    <p>An experiment that could test for an imagined-speech signal in scalp EEG would do five things.</p>
+  </div>
+  <div class="wide">
+    <ol class="reqs">
+      <li class="req reveal">
+        <div class="req-viz"><svg id="d-pace" aria-hidden="true"></svg><p class="req-lab" id="d-pace-lab" aria-hidden="true"></p></div>
+        <div class="req-txt"><b>1</b><h4>Pace imagery to an external rhythm</h4><p>As in time-locked studies of inner speech and musical imagery, so onset jitter stays small.</p></div>
+      </li>
+      <li class="req reveal">
+        <div class="req-viz"><svg id="d-sensors" aria-hidden="true"></svg></div>
+        <div class="req-txt"><b>2</b><h4>Use high-density sensors</h4><p>Rather than consumer eight-channel headsets, as our simulations suggest under their assumptions.</p></div>
+      </li>
+      <li class="req reveal">
+        <div class="req-viz"><svg id="d-order" aria-hidden="true"></svg><p class="req-lab" id="d-order-lab" aria-hidden="true"></p></div>
+        <div class="req-txt"><b>3</b><h4>Randomise and document the trial order</h4><p>Separately for each participant and session, with the stimulus program, raw triggers and an event log released.</p></div>
+      </li>
+      <li class="req reveal">
+        <div class="req-viz"><svg id="d-refs" aria-hidden="true"></svg></div>
+        <div class="req-txt"><b>4</b><h4>Record eye and articulatory reference channels</h4><p>With their placement checked against their labels.</p></div>
+      </li>
+      <li class="req reveal">
+        <div class="req-viz"><svg id="d-inject" aria-hidden="true"></svg></div>
+        <div class="req-txt"><b>5</b><h4>Report its own sensitivity</h4><p>Inject a known signal into its own noise and run it through the full analysis, as Adeika and Osuagwu recommend.</p></div>
+      </li>
+    </ol>
+  </div>
+  <div class="col reveal">
+    <p>The paper, code and derived results are public. No raw recordings are redistributed; each source dataset is available from its original repository.</p>
+    <div class="pills" style="margin-top:2rem">
+      <a class="pill pill-primary" href="https://github.com/liam7green/imagined-speech-eeg-floors/blob/main/paper/the_loudest_signal_in_imagined_speech_eeg_is_the_clock.pdf">Read the paper</a>
+      <a class="pill" href="https://github.com/liam7green/imagined-speech-eeg-floors">Code on GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="col foot-row">
+    <svg class="lg-mark foot-mark" viewBox="264 91 1240 744" aria-hidden="true" focusable="false"><use href="#lg-mark-path"/></svg>
+    <div class="foot-text">
+    <p class="foot-links"><a href="https://www.linkedin.com/in/liamsgreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a href="https://github.com/liam7green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg>GitHub</a></p>
+    <p>© 2026 Liam Green · Code MIT, text and figures CC BY 4.0 · <a href="#top">Back to top</a></p>
+    <p>Datasets: Chisco (OpenNeuro ds005170), Thinking Out Loud (ds003626), Broderick et al. (ds004408), FEIS, KaraOne, UGR-MINDVOICE, Verwoert et al.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="tip" id="tip" aria-hidden="true"></div>
+</body>
+</html>
